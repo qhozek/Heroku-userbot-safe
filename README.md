@@ -1,15 +1,29 @@
-# HerokuSafe 2.2.0
+<div align="center">
+  <img src="https://github.com/hikariatama/assets/raw/master/1326-command-window-line-flat.webp" height="80" alt="">
+  <h1>Heroku Userbot Safe</h1>
+  <p>A fork of the Heroku Telegram userbot that asks before installing updates</p>
+  <p>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/HerokuSafe-2.2.0-7957d5" alt="HerokuSafe 2.2.0"></a>
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white" alt="Python 3.10+">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0"></a>
+  </p>
+  <p><a href="README.md">English</a> · <a href="README_RU.md">Русский</a> · <a href="SAFETY.md">Security</a> · <a href="CHANGELOG.md">Changelog</a></p>
+</div>
 
-Telegram userbot based on [Heroku](https://github.com/Heroku-userbot/Heroku),
-[Hikka](https://github.com/hikariatama/Hikka) and HerokuTL/Telethon.
-This fork does not automatically trust future changes made by the original maintainer.
+## What changed from [Heroku](https://github.com/Heroku-userbot/Heroku)?
 
-[Русский](README_RU.md) · [Security policy](SAFETY.md) · [Changelog](CHANGELOG.md)
+Say you install a module from a URL and its author rewrites it the next day. When you restart the bot, it still runs the copy you approved. You can review the new code before replacing it.
 
-## Install
+- **Core updates** come from this fork’s `master` branch. By default, the bot tells you when an update is available and waits for you to install it.
+- **Libraries** are cached locally, so restarting the bot won’t download them again.
+- The fork removes forced branch changes, remote allow-list checks that could log you out, and prompts to join the support channel.
 
-Python 3.10+ and your own Telegram API credentials are required.
-Prefer an unprivileged Linux user. On Windows use WSL, or run Python directly.
+> [!WARNING]
+> Modules run with the same permissions as the userbot. They can access your Telegram session and files on the server. Review the code before installing it.
+
+## 🚀 Installation
+
+On Linux or WSL, use a regular user account. You’ll need Git, Python 3.10+ with `venv`, and your own Telegram [api_id and api_hash](https://my.telegram.org/apps).
 
 ```bash
 git clone https://github.com/qhozek/quiet-lumen-lekq.git Heroku
@@ -20,55 +34,27 @@ python -m pip install -r requirements.txt
 python -m heroku
 ```
 
-Alternatively, download and inspect this repository's `install.sh`, then run `bash install.sh`.
-Do not use the original project's installer for HerokuSafe.
+To start the bot again, run `.venv/bin/python -m heroku` from the `Heroku` directory.
 
-## Update
+## 🔄 Updates
 
-Core updates come only from `qhozek/quiet-lumen-lekq`, branch `master`.
-Update notifications are enabled by default; automatic installation is disabled by default.
-Use `.update` to confirm an update. Updates never reset local changes or silently change origin.
+Send `.update` in Saved Messages. If local edits block the update, the bot stops the update and keeps your changes.
 
-Existing 2.1.0 installations will see the normal prompt after this release is published **only if**
-their `origin` already points here, notifications are enabled, and their bot is online and working.
-An installation pointing at the original project must first be migrated manually; changing files here
-cannot alter a running installation's remote. Check `git remote get-url origin`.
+When switching from another build, stop the bot and make a private backup first. Check `git remote get-url origin`. If the Git histories differ, install this fork in a separate directory. Keep sessions, tokens and databases private.
 
-Before migration stop the bot and make a private backup. Check local modifications, then set:
+<details>
+<summary>Run with Docker</summary>
 
 ```bash
-git remote set-url origin https://github.com/qhozek/quiet-lumen-lekq.git
-git pull --ff-only origin master
+docker compose build
+docker compose run --rm worker
+docker compose up -d
 ```
 
-If Git refuses because the histories differ, do not force-reset: install a fresh checkout and migrate
-only reviewed private data/modules. Never upload session files, tokens or account databases.
+Data lives in the `/data` volume. To update, pull the changes, rebuild the image and recreate the container. In-container updates are disabled.
 
-### Docker
+</details>
 
-`docker compose build` builds the checked-out code, never the original repository.
-`docker compose run --rm worker` performs interactive setup; then `docker compose up -d` runs it.
-The `/data` volume contains private data, application code is in `/opt/HerokuSafe`.
-Update the checkout, rebuild the image, and recreate the container. In-container Git updates are disabled.
-Existing volumes are not erased; stop old containers before migrating.
+## Credits and license
 
-## Security model
-
-- No upstream allow-list, forced branch switch/logout, announcements or support-channel join prompts.
-- Core updates are limited to this fork and use fast-forward-only merges.
-- Installed URL modules use approved per-account local copies. Changed code needs confirmation;
-  old "always update" grants are ignored. If no approved copy exists, reinstall explicitly with `.dlmod`.
-- Imported libraries are cached locally, not refreshed on restart (`refresh=True` is explicit).
-- API protection is enabled by default; HTTPS downloads, redaction and private/atomic writes are retained.
-- **No sandbox:** modules you install can access your session and server. Review them before installing.
-- HerokuTL is pinned to 2.2.0, but dependency pinning and code review are not proof of absolute safety.
-
-Run regression tests with `python -m pip install pytest` and `python -m pytest tests -q`.
-Tests do not need an account or contact Telegram.
-
-## License / provenance
-
-AGPL-3.0; see [LICENSE](LICENSE). Original copyright and license headers are preserved.
-Ported upstream snapshot: `19f4a8f82159497d2f67e1fcbea8cab4249b3346` (2.2.0).
-Original authors include Dan Gazizullin (Hikka), Codrago / Heroku contributors, and Lonami (Telethon).
-Archived upstream docs are in `docs/` and are not this fork's installation instructions.
+Based on [Heroku 2.2.0](https://github.com/Heroku-userbot/Heroku/tree/19f4a8f82159497d2f67e1fcbea8cab4249b3346) (Codrago), [Hikka](https://github.com/hikariatama/Hikka) (Dan Gazizullin) and Telethon (Lonami). [AGPL-3.0](LICENSE).
