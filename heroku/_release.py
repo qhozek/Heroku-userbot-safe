@@ -1,5 +1,3 @@
-"""HerokuSafe's update trust root, independent of the original project."""
-
 from urllib.parse import urlsplit
 
 REPOSITORY = "qhozek/Heroku-userbot-safe"
