@@ -1,19 +1,4 @@
 # Heroku Changelog
-## HerokuSafe 2.2.0
-
-- Port Heroku 2.2.0 features and fixes from snapshot `19f4a8f82159497d2f67e1fcbea8cab4249b3346`.
-- Keep remote allow-lists, branch enforcement, upstream announcements and support-channel join requests disabled.
-- Trust only `qhozek/Heroku-userbot-safe` for core updates, with fast-forward-only updates and no automatic resets.
-- Restore approved module copies offline; changed module code requires confirmation, including legacy "always update" settings.
-- Pin imported libraries to local copies; no silent refresh on restart.
-- Keep API protection enabled by default; remove bundled third-party module presets.
-- Build Docker from this checkout, not from upstream; keep data separate from application code.
-- Include token redaction, private/atomic writes, HTTPS downloads, nested pointers, richer messages,
-  multiple prefixes, alias improvements, inline lifecycle and task cleanup fixes from 2.2.0.
-
-Older installations receive the normal update prompt only if their Git origin already points to this fork
-and update notifications are enabled. Docker installations update by rebuilding the image.
-
 ## 🪐 Heroku 2.2.0
 
  - add rich messages support (rich = True) with the {img} placeholder
@@ -48,7 +33,7 @@ and update notifications are enabled. Docker installations update by rebuilding 
  - improve install.sh and add a workflow for testing it
  - fine-tune the installation script
  - add the universal installer to the installation command
- - add module cache with startup and periodic update checks, with an inline prompt to update (or always update) changed modules
+ - add module cache with startup and periodic update checks, with an inline prompt to update changed modules
  - add rich mode to .dlm, .help, .heroku, ping and .translate, with {img} and collapsible sections
  - add rich message methods to the client (send, edit, get, translate, compose)
  - add module filter to .logs and per-client log options
@@ -73,7 +58,6 @@ and update notifications are enabled. Docker installations update by rebuilding 
  - fix unit leaks and races in inline forms, lists and galleries
  - fix loader.loop() stop and start race
  - fix pip output and herokutl version check
- - move repository and assets to Heroku-userbot
 
 ## 🪐 Heroku 2.1.0
 
@@ -147,7 +131,6 @@ and update notifications are enabled. Docker installations update by rebuilding 
  - update SSH tunnel regex and add Serveo warning message
  - enhance error logging for bot creation and inline settings changes
  - fix wrong asynchronous function calls
- - add broadcast to asset channel
  - add code escape to error output
  - add print output to error
  - fix clearmodule command logic
@@ -328,7 +311,6 @@ and update notifications are enabled. Docker installations update by rebuilding 
 - added autoupdate
 - updated heroku-tl to 1.7.2
 - fix folder bug
-- fix request_join in quickstart
 - improve request_join logic
 - fixed hikkalls
 - added multiunload 
@@ -664,7 +646,6 @@ and update notifications are enabled. Docker installations update by rebuilding 
 
 - Create new type :obj:`hikka.tl_cache.CustomTelegramClient` to avoid monkeypatching
 - Add `ttl` param for :method:`hikka.utils.asset_channel`
-- Add support for custom branches (e.g. for beta testers and users, who rolled back)
 - Fix automatic modules reactions
 - Fix :method:`hikka.inline.utils.Utils._find_caller_sec_map`
 - Fix the targeted security rules without time limit
