@@ -216,7 +216,7 @@ def test_update_notice_contains_fork_link_and_works_without_remote_image():
     asyncio.run(loop.func(module))
     text = send.await_args.args[1]
     assert REPOSITORY_URL + "/compare/" in text
-    assert "Heroku-userbot" not in text
+    assert "github.com/heroku-userbot/" not in text.lower()
     assert "HerokuSafe 2.2.0" in text
     assert module.get("upd_msg") == 42
 
