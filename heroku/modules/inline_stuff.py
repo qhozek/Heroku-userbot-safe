@@ -130,7 +130,7 @@ class InlineStuff(loader.Module):
                             [
                                 {
                                     "text": "GitHub",
-                                    "url": "https://github.com/qhozek/quiet-lumen-lekq",
+                                    "url": "https://github.com/qhozek/Heroku-userbot-safe",
                                     "emoji_id": "5231065262228250587",
                                 }
                             ],

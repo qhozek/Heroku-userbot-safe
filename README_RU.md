@@ -26,7 +26,7 @@
 Для Linux или WSL понадобятся Git, Python 3.10 или новее с модулем `venv` и свои [api_id и api_hash](https://my.telegram.org/apps). Запускайте бота от обычного пользователя.
 
 ```bash
-git clone https://github.com/qhozek/quiet-lumen-lekq.git Heroku
+git clone https://github.com/qhozek/Heroku-userbot-safe.git Heroku
 cd Heroku
 python3 -m venv .venv
 source .venv/bin/activate
@@ -41,6 +41,13 @@ python -m heroku
 Отправьте `.update` в «Избранное». Если локальные изменения мешают обновлению, бот отменит обновление и сохранит ваши правки.
 
 При переходе с другой сборки сначала остановите бота и сделайте резервную копию. Проверьте адрес командой `git remote get-url origin`. Если история Git отличается, установите форк в отдельную папку. Не публикуйте сессии, токены и базы данных.
+
+Если вы установили этот форк до переименования, остановите бота и выполните в папке проекта:
+
+```bash
+git remote set-url origin https://github.com/qhozek/Heroku-userbot-safe.git
+git pull --ff-only origin master
+```
 
 <details>
 <summary>Запуск через Docker</summary>

@@ -42,11 +42,11 @@ def test_safe_origin(url):
     [
         "https://github.com/Heroku-userbot/Heroku",
         "https://github.com/ZetGoHack/Heroku",
-        "https://github.com/qhozek/quiet-lumen-lekq-other",
-        "https://github.com.evil.test/qhozek/quiet-lumen-lekq",
-        "https://user:password@github.com/qhozek/quiet-lumen-lekq",
+        "https://github.com/qhozek/Heroku-userbot-safe-other",
+        "https://github.com.evil.test/qhozek/Heroku-userbot-safe",
+        "https://user:password@github.com/qhozek/Heroku-userbot-safe",
         REPOSITORY_URL + "?redirect=elsewhere",
-        "http://github.com/qhozek/quiet-lumen-lekq",
+        "http://github.com/qhozek/Heroku-userbot-safe",
     ],
 )
 def test_other_origin_rejected(url):
@@ -361,5 +361,5 @@ def test_docker_and_installer_do_not_fetch_upstream_code():
     assert "COPY . ." in docker
     assert "git clone" not in docker
     assert '"--no-git"' in docker
-    assert "qhozek/quiet-lumen-lekq" in (ROOT / "install.sh").read_text()
+    assert "qhozek/Heroku-userbot-safe" in (ROOT / "install.sh").read_text()
     assert not (ROOT / "heroku/modules/presets.py").exists()

@@ -3,7 +3,7 @@ set -euo pipefail
 
 APP_NAME="Heroku"
 MODULE_NAME="heroku"
-REPO_URL="${HEROKU_REPO_URL:-https://github.com/qhozek/quiet-lumen-lekq.git}"
+REPO_URL="${HEROKU_REPO_URL:-https://github.com/qhozek/Heroku-userbot-safe.git}"
 VENV_DIR="${HEROKU_VENV_DIR:-.venv}"
 LOG_FILE="$PWD/heroku-install.log"
 

@@ -3,7 +3,7 @@
 
 - Port Heroku 2.2.0 features and fixes from snapshot `19f4a8f82159497d2f67e1fcbea8cab4249b3346`.
 - Keep remote allow-lists, branch enforcement, upstream announcements and support-channel join requests disabled.
-- Trust only `qhozek/quiet-lumen-lekq` for core updates, with fast-forward-only updates and no automatic resets.
+- Trust only `qhozek/Heroku-userbot-safe` for core updates, with fast-forward-only updates and no automatic resets.
 - Restore approved module copies offline; changed module code requires confirmation, including legacy "always update" settings.
 - Pin imported libraries to local copies; no silent refresh on restart.
 - Keep API protection enabled by default; remove bundled third-party module presets.

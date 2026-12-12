@@ -705,9 +705,9 @@ class CoreMod(loader.Module):
 
         await utils.answer(
             message,
-            '<b>HerokuSafe</b> — <a href="https://github.com/qhozek/quiet-lumen-lekq#readme">'
+            '<b>HerokuSafe</b> — <a href="https://github.com/qhozek/Heroku-userbot-safe#readme">'
             "installation / установка</a>\n"
-            "<code>git clone https://github.com/qhozek/quiet-lumen-lekq.git Heroku</code>\n"
+            "<code>git clone https://github.com/qhozek/Heroku-userbot-safe.git Heroku</code>\n"
             "Use this fork, not the original Heroku installer.",
         )
 

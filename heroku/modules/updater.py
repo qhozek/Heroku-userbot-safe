@@ -506,7 +506,7 @@ class UpdaterMod(loader.Module):
             urls = list(origin.urls)
             if not urls or not all(is_safe_origin(url) for url in urls):
                 raise RuntimeError(
-                    "HerokuSafe updates require origin=https://github.com/qhozek/quiet-lumen-lekq.git; "
+                    "HerokuSafe updates require origin=https://github.com/qhozek/Heroku-userbot-safe.git; "
                     "upstream/unknown origin is refused. Change it manually after checking your installation."
                 )
             if repo.head.is_detached or repo.active_branch.name != UPDATE_BRANCH:

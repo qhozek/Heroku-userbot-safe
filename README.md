@@ -26,7 +26,7 @@ Say you install a module from a URL and its author rewrites it the next day. Whe
 On Linux or WSL, use a regular user account. You’ll need Git, Python 3.10+ with `venv`, and your own Telegram [api_id and api_hash](https://my.telegram.org/apps).
 
 ```bash
-git clone https://github.com/qhozek/quiet-lumen-lekq.git Heroku
+git clone https://github.com/qhozek/Heroku-userbot-safe.git Heroku
 cd Heroku
 python3 -m venv .venv
 source .venv/bin/activate
@@ -41,6 +41,13 @@ To start the bot again, run `.venv/bin/python -m heroku` from the `Heroku` direc
 Send `.update` in Saved Messages. If local edits block the update, the bot stops the update and keeps your changes.
 
 When switching from another build, stop the bot and make a private backup first. Check `git remote get-url origin`. If the Git histories differ, install this fork in a separate directory. Keep sessions, tokens and databases private.
+
+If you installed this fork before the rename, stop the bot and run these commands in the project directory:
+
+```bash
+git remote set-url origin https://github.com/qhozek/Heroku-userbot-safe.git
+git pull --ff-only origin master
+```
 
 <details>
 <summary>Run with Docker</summary>

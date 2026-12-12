@@ -2,7 +2,7 @@
 
 from urllib.parse import urlsplit
 
-REPOSITORY = "qhozek/quiet-lumen-lekq"
+REPOSITORY = "qhozek/Heroku-userbot-safe"
 REPOSITORY_URL = f"https://github.com/{REPOSITORY}"
 UPDATE_BRANCH = "master"
 UPSTREAM_SNAPSHOT = "19f4a8f82159497d2f67e1fcbea8cab4249b3346"
