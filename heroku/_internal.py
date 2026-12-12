@@ -319,7 +319,7 @@ def restart():
 
     if "HEROKU_DO_NOT_RESTART2" in os.environ:
         print(
-            "HerokuTL version 1.0.2 or higher is required, use `pip install heroku-tl-new -U` for update."
+            "HerokuTL 2.2.2 is required. Run `python -m pip install -r requirements.txt` from the project directory."
         )
         sys.exit(0)
 

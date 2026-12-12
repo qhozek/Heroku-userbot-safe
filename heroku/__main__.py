@@ -177,7 +177,7 @@ else:
                 int(match.group()) if (match := re.match(r"\d+", part)) else 0
                 for part in herokutl.__version__.split(".")
             )
-            if ver_ != (2, 2, 0):
+            if ver_ != (2, 2, 2):
                 raise ImportError
         except ImportError:
             print("\U0001f504 Installing dependencies...")
